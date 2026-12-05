@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#100b2e" />
+  <meta name="description" content="A magical animated birthday surprise for Siri." />
+  <title>Siri's Magical Birthday ✨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="experience" id="experience">
+    <!-- Global atmosphere layers -->
+    <div class="global-vignette" aria-hidden="true"></div>
+    <div class="global-grain" aria-hidden="true"></div>
+
+    <!-- Persistent controls -->
+    <header class="topbar">
+      <a class="brand" href="#scene-1" aria-label="Siri's Magical Birthday home">
+        <span class="brand-mark">✦</span>
+        <span>Siri's Magical Birthday</span>
+      </a>
+      <div class="audio-controls" aria-label="Background music controls">
+        <button class="icon-button" id="music-toggle" type="button" aria-label="Play background music" title="Play / pause music">
+          <span class="music-icon" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="control-label" id="music-label">Play music</span>
+        </button>
+        <button class="icon-button icon-only" id="mute-toggle" type="button" aria-label="Mute background music" title="Mute / unmute">
+          <span class="mute-icon" aria-hidden="true">♪</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scene progress -->
+    <nav class="scene-progress" aria-label="Birthday surprise scenes">
+      <button class="progress-dot is-active" type="button" data-go="1" aria-label="Scene 1: Fireworks" aria-current="step"><span>1</span></button>
+      <button class="progress-dot" type="button" data-go="2" aria-label="Scene 2: Luxury bouquet"><span>2</span></button>
+      <button class="progress-dot" type="button" data-go="3" aria-label="Scene 3: Fairytale sunset"><span>3</span></button>
+      <button class="progress-dot" type="button" data-go="4" aria-label="Scene 4: Lantern boat"><span>4</span></button>
+      <button class="progress-dot" type="button" data-go="5" aria-label="Scene 5: Birthday letter"><span>5</span></button>
+    </nav>
+
+    <main class="scenes" id="scenes">
+      <!-- ============================================================
+           SCENE 1 — GRAND FIREWORKS OPENING
+           The canvas is painted by script.js; CSS handles the sky,
+           stars, golden typography and the entrance choreography.
+      ============================================================= -->
+      <section class="scene scene-fireworks is-active" id="scene-1" data-scene="1" aria-labelledby="title-1">
+        <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+        <div class="fireworks-haze" aria-hidden="true"></div>
+        <div class="star-field" id="stars-1" aria-hidden="true"></div>
+        <div class="magic-particles" id="particles-1" aria-hidden="true"></div>
+
+        <div class="city" aria-hidden="true">
+          <div class="city-sky"></div>
+          <div class="city-layer city-far"></div>
+          <div class="city-layer city-mid"></div>
+          <div class="city-layer city-near"></div>
+          <div class="city-bokeh"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow reveal-item">A little magic, just for you</p>
+          <h1 class="birthday-title" id="title-1">
+            <span class="title-line reveal-item">HAPPY</span>
+            <span class="title-line reveal-item">BIRTHDAY</span>
+            <span class="title-name reveal-item">SIRI!</span>
+          </h1>
+          <p class="hero-sub reveal-item">Tonight, the whole sky is celebrating you.</p>
+          <button class="btn btn-gold reveal-item" type="button" data-next="2">
+            Enter the surprise <span aria-hidden="true">✦</span>
+          </button>
+        </div>
+
+        <p class="scene-note">A birthday story in six magical scenes</p>
+      </section>
+
+
+      <!-- ============================================================
+           SCENE 2 — LUXURY RIVERSIDE BOUQUET
+           A large, centred tulip bouquet presented against an
+           illuminated riverside city at night, with a small
+           handwritten note attached to the ribbon.
+      ============================================================= -->
+      
+<section class="scene scene-bouquet" id="scene-2" data-scene="2" aria-labelledby="title-2" aria-hidden="true">
+
+  <img
+    src="./birthday-bouquet.png"
+    alt="Siri's magical birthday bouquet"
+    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;"
+  />
+
+  <div class="bouquet-halo" aria-hidden="true"></div>
+  <div class="bouquet-sparkles" id="bouquet-sparkles" aria-hidden="true"></div>
+  <div class="bouquet-petals" id="bouquet-petals" aria-hidden="true"></div>
+
+  <div class="bouquet-eyebrow" style="z-index:30;">
+    Scene II · A bouquet of wishes
+  </div>
+
+  <div class="scene-copy bouquet-copy"
+    style="position:absolute !important; top:14% !important; left:5% !important; right:auto !important; width:38% !important; max-width:390px !important; padding:14px !important; transform:none !important; text-align:left !important; background:transparent !important; box-shadow:none !important; z-index:30 !important; color:#48264f !important;">
+
+    <h2 id="title-2" style="color:#48264f !important; text-shadow:0 2px 8px rgba(255,255,255,.9);">
+      A little bouquet<br>of happiness, Siri!
+    </h2>
+
+    <p class="copy-text" style="color:#48264f !important; text-shadow:0 2px 8px rgba(255,255,255,.9);">
+      Every flower carries a wish, wrapped with love just for you.
+    </p>
+  </div>
+
+  <button class="btn btn-gold bouquet-next" type="button" data-next="3"
+    style="position:absolute !important; left:50% !important; right:auto !important; bottom:8% !important; transform:translateX(-50%) !important; z-index:30 !important;">
+    Follow the lights <span aria-hidden="true">✦</span>
+  </button>
+
+  <p class="scene-note" style="z-index:30;">
+    Made with stardust, warm light and a very full heart.
+  </p>
+
+</section>
+
+
+      <!-- ============================================================
+           SCENE 3 — FAIRYTALE TRANSITION (renumbered from scene 4)
+           The city lights blend into a magical golden sunset atmosphere.
+      ============================================================= -->
+      <section class="scene scene-sunset" id="scene-3" data-scene="3" aria-labelledby="title-3" aria-hidden="true">
+        <div class="sunset-sky" aria-hidden="true">
+          <div class="sunset-sun"></div>
+          <div class="sunset-cloud sunset-cloud-a"></div>
+          <div class="sunset-cloud sunset-cloud-b"></div>
+          <div class="sunset-cloud sunset-cloud-c"></div>
+        </div>
+        <div class="sunset-particles" id="particles-3" aria-hidden="true"></div>
+
+        <svg class="kingdom" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8b5e9e" />
+              <stop offset="1" stop-color="#4e2d68" />
+            </linearGradient>
+            <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4b2c67" />
+              <stop offset="1" stop-color="#24133f" />
+            </linearGradient>
+            <linearGradient id="castleStone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6f4b8f" />
+              <stop offset="1" stop-color="#352052" />
+            </linearGradient>
+            <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e8a45e" />
+              <stop offset="1" stop-color="#8b4b75" />
+            </linearGradient>
+            <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <path d="M0 520 C180 430 330 470 500 500 C690 535 820 430 1010 470 C1210 512 1370 420 1600 500 L1600 720 L0 720 Z" fill="url(#hillFar)" opacity=".8" />
+          <path d="M0 590 C220 500 390 570 590 555 C800 540 940 610 1130 560 C1320 510 1460 570 1600 540 L1600 720 L0 720 Z" fill="url(#hillNear)" />
+
+          <!-- Fairytale kingdom and tower -->
+          <g class="castle" transform="translate(1010 250)">
+            <path d="M0 300 L0 150 L35 150 L35 110 L65 110 L65 150 L95 150 L95 300 Z" fill="url(#castleStone)" />
+            <path d="M-12 150 L47 70 L108 150 Z" fill="url(#roofGrad)" />
+            <path d="M120 300 L120 110 L150 110 L150 70 L180 70 L180 110 L210 110 L210 300 Z" fill="url(#castleStone)" />
+            <path d="M108 110 L165 20 L222 110 Z" fill="url(#roofGrad)" />
+            <path d="M55 300 L55 210 L95 210 L95 300 Z" fill="#2c1947" />
+            <path d="M225 300 L225 180 L275 180 L275 300 Z" fill="url(#castleStone)" />
+            <path d="M212 180 L250 105 L288 180 Z" fill="url(#roofGrad)" />
+            <g class="castle-lights" fill="#ffd98a" filter="url(#softGlow)">
+              <rect x="20" y="180" width="12" height="22" rx="6" />
+              <rect x="58" y="180" width="12" height="22" rx="6" />
+              <rect x="145" y="150" width="12" height="22" rx="6" />
+              <rect x="185" y="150" width="12" height="22" rx="6" />
+              <rect x="245" y="215" width="12" height="22" rx="6" />
+            </g>
+            <path d="M250 70 L250 20" stroke="#f7c96b" stroke-width="3" />
+            <path d="M250 20 L292 32 L250 46 Z" fill="#f7c96b" opacity=".9" />
+          </g>
+
+          <g class="distant-towers" fill="#3b2458" opacity=".85">
+            <path d="M760 590 L760 500 L780 500 L780 470 L800 470 L800 500 L820 500 L820 590 Z" />
+            <path d="M748 500 L790 450 L832 500 Z" fill="#6f4b8f" />
+            <path d="M870 590 L870 530 L890 530 L890 500 L910 500 L910 530 L930 530 L930 590 Z" />
+            <path d="M858 530 L900 485 L942 530 Z" fill="#6f4b8f" />
+          </g>
+        </svg>
+
+        <div class="scene-copy sunset-copy">
+       <p class="eyebrow">A MOMENT JUST FOR YOU</p>
+          <h2 id="title-3">Every wish begins<br />with a little <em>light.</em></h2>
+          <p class="copy-text">And tonight, the sky has saved a thousand lights for you.</p>
+          <button class="btn btn-gold" type="button" data-next="4">
+            To the lantern lake <span aria-hidden="true">✦</span>
+          </button>
+          <div class="auto-progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 5 — RAPUNZEL & FLYNN LANTERN BOAT
+           The main illustration is original inline SVG artwork. JS
+           adds hundreds of independently animated lanterns and
+           reflections around it.
+      ============================================================= -->
+      <section class="scene scene-lake" id="scene-4" data-scene="4" aria-labelledby="title-4" aria-hidden="true">
+        <div class="lake-sky" aria-hidden="true"></div>
+        <div class="lake-stars" id="lake-stars" aria-hidden="true"></div>
+        <div class="lantern-field" id="lantern-field" aria-hidden="true"></div>
+        <div class="reflection-field" id="reflection-field" aria-hidden="true"></div>
+
+       <img
+  class="tangled-art"
+  src="./rapunzel-boat.jpg"
+  alt="Romantic couple in a boat surrounded by glowing lanterns"
+/>
+
+        <div class="scene-copy lake-copy">
+          <p class="eyebrow">Scene V · The lantern lake</p>
+          <h2 id="title-4">And at last, she saw the lights... <span class="sparkle" aria-hidden="true">✨</span></h2>
+          <p class="lake-quote">May all your dreams find their way to you, Siri.</p>
+          <button class="btn btn-gold lake-continue" type="button" data-next="5">
+            One last surprise <span aria-hidden="true">✦</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCENE 6 — PERSONAL BIRTHDAY LETTER
+           The envelope is CSS 3D; the letter is revealed on click.
+      ============================================================= -->
+      <section class="scene scene-letter" id="scene-5" data-scene="5" aria-labelledby="title-5" aria-hidden="true">
+        <div class="letter-stars" id="letter-stars" aria-hidden="true"></div>
+        <div class="letter-petals" id="letter-petals" aria-hidden="true"></div>
+
+        <div class="scene-copy letter-heading">
+          <p class="eyebrow">Scene VI · A letter, sealed with magic</p>
+          <h2 id="title-5">One last thing,<br /><em>just for you.</em></h2>
+          <p class="copy-text">Click the envelope to open your birthday wish.</p>
+        </div>
+
+        <div class="envelope-stage" id="envelope-stage">
+          <button class="envelope" id="envelope" type="button" aria-label="Open Siri's birthday letter" aria-expanded="false">
+            <span class="envelope-back"></span>
+            <span class="envelope-letter">
+              <span class="mini-letter-line"></span>
+              <span class="mini-letter-line short"></span>
+              <span class="mini-letter-heart">♥</span>
+            </span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="wax-seal">S</span>
+          </button>
+          <p class="envelope-hint" id="envelope-hint">tap to open <span aria-hidden="true">✦</span></p>
+        </div>
+
+        <article class="letter-card" id="letter-card" aria-hidden="true" aria-labelledby="letter-title">
+          <div class="letter-card-glow" aria-hidden="true"></div>
+          <div class="letter-decoration deco-star deco-star-a" aria-hidden="true">✦</div>
+          <div class="letter-decoration deco-star deco-star-b" aria-hidden="true">✧</div>
+          <div class="letter-decoration deco-flower deco-flower-a" aria-hidden="true">✿</div>
+          <div class="letter-decoration deco-flower deco-flower-b" aria-hidden="true">❀</div>
+          <p class="letter-to">My Dearest Siri,</p>
+          <h3 id="letter-title">A little late, but filled with just as much love! 💗</h3>
+          <p>
+            We know we couldn't be there with you on your birthday. We're at home, and sadly,
+            we couldn't do anything special for you on your special day. We're really sorry about that.
+          </p>
+          <p>
+            So here's a little after-birthday surprise, made with all our love, just for you!
+          </p>
+          <p>
+            Even though we couldn't celebrate beside you, please know that we're thinking of you,
+            missing you, and sending you the biggest hugs from wherever we are.
+          </p>
+          <p>
+            We love you more than words can say, and we hope your birthday was as beautiful
+            and magical as you are.
+          </p>
+          <p>
+            May this new year of your life bring you endless happiness, beautiful memories,
+            unexpected adventures, and everything your heart wishes for.
+          </p>
+          <p class="letter-punch">Happy Birthday once again, Siri! We love you and miss you loads! 💐✨</p>
+          <p class="letter-signature">With all our love,<br /><span>Your people ❤️</span></p>
+          <div class="letter-actions">
+            <button class="btn btn-gold" id="replay-button" type="button">
+              Replay the magic <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </article>
+
+        <p class="scene-note letter-note">Made with stardust, warm light and a very full heart.</p>
+      </section>
+    </main>
+
+    <!-- Contextual skip control -->
+    <button class="skip-button" id="skip-button" type="button" aria-label="Skip to the next scene">
+      Skip <span aria-hidden="true">➜</span>
+    </button>
+
+    <!-- First-interaction hint for audio -->
+    <div class="sound-hint" id="sound-hint" role="status">
+      <span class="sound-hint-icon" aria-hidden="true">♪</span>
+      Music begins after you enter
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
